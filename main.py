@@ -3,8 +3,10 @@ from pydantic import BaseModel
 import joblib
 import numpy as np
 from goldilocks import habitability_score
+from prometheus_fastapi_instrumentator import Instrumentator
 
 app = FastAPI()
+Instrumentator().instrument(app).expose(app)
 
 model = joblib.load("exoplanet_model.pkl")
 scaler = joblib.load("exoplanet_scaler.pkl")
